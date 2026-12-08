@@ -41,7 +41,7 @@ class BitByteGroupAdmin(admin.ModelAdmin):
     def get_urls(self):
         urls = super().get_urls()
         custom_urls = [
-            path("import-csv/", self.import_csv, name="import_csv"),
+            path("import-csv/", self.admin_site.admin_view(self.import_csv), name="import_csv"),
         ]
         return custom_urls + urls
 
