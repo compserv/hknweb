@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Revert to ubuntu-latest after modernizing the project.
     env:
       HKNWEB_MODE: dev
     steps:
@@ -47,7 +47,7 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Revert to ubuntu-latest after modernizing the project.
     if: success() && github.ref == 'refs/heads/master'
     environment:
       name: Production
